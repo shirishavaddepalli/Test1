@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Student ID Card</title>
+  <style>
+    :root{--card-w:360px;--card-h:220px;--accent:#2b6ef6;--muted:#6b7280}
+    body{font-family:Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:20px;background:linear-gradient(180deg,#f3f6ff,#ffffff)}
+    .id-card{width:var(--card-w);height:var(--card-h);border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(20,24,40,0.08);background:#fff;display:flex;flex-direction:column}
+    .id-top{background:linear-gradient(90deg,var(--accent),#06b6d4);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:12px}
+    .logo{width:54px;height:54px;border-radius:8px;background:rgba(255,255,255,0.16);display:flex;align-items:center;justify-content:center;font-weight:700}
+    .university{font-size:14px;font-weight:600;line-height:1}
+    .university small{display:block;font-weight:400;opacity:0.9;font-size:12px}
+
+    .id-body{flex:1;display:flex;padding:14px;gap:12px}
+    .photo{width:110px;height:110px;border-radius:8px;background:linear-gradient(180deg,#eef2ff,#ffffff);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:var(--accent);box-shadow:inset 0 -4px 8px rgba(16,24,40,0.03)}
+    .info{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+    .name{font-size:18px;font-weight:700;color:#0f172a}
+    .meta{font-size:13px;color:var(--muted);display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+    .meta div{line-height:1.15}
+
+n    .id-footer{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#fafafa;border-top:1px solid #f1f5f9}
+    .id-num{font-weight:700;color:#0f172a}
+    .barcode{height:34px;width:120px;background:repeating-linear-gradient(90deg,#000 0 3px,transparent 3px 6px)}
+
+n    /* Print support */
+    @media print{body{background:#fff} .id-card{box-shadow:none;border-radius:6px}}
+  </style>
+</head>
+<body>
+  <div class="id-card" role="group" aria-label="Student ID Card">
+    <div class="id-top">
+      <div class="logo">UNI</div>
+      <div class="university">Example University<small>Department of Computer Science</small></div>
+      <div style="margin-left:auto;font-size:12px;opacity:0.95">Student ID</div>
+    </div>
+
+    <div class="id-body">
+      <div class="photo" aria-hidden="true">AB</div>
+      <div class="info">
+        <div>
+          <div class="name">Alex Brown</div>
+          <div class="meta">
+            <div><strong>Program</strong><div>B.Sc. Computer Science</div></div>
+            <div><strong>Year</strong><div>3</div></div>
+            <div><strong>DOB</strong><div>2004-05-12</div></div>
+            <div><strong>Valid</strong><div>2024 — 2028</div></div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div class="id-num">ID: 20241234</div>
+          <div class="barcode" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
